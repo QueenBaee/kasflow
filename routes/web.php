@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RadiusSettingsController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -96,6 +97,13 @@ Route::middleware('auth')->group(function () {
 
     // Shared route (Owner + Cashier)
     Route::post('/stores/{store}/transactions/income', [TransactionController::class, 'storeIncome'])->name('transactions.income.store');
+
+    // Settings routes (Policy-protected: cashiers receive HTTP 403)
+    Route::prefix('settings')->name('settings.')->group(function () {
+        Route::get('/radius', [RadiusSettingsController::class, 'edit'])->name('radius.edit');
+        Route::put('/radius', [RadiusSettingsController::class, 'update'])->name('radius.update');
+        Route::post('/radius/test', [RadiusSettingsController::class, 'test'])->name('radius.test');
+    });
 
     // Cashier routes
     Route::prefix('cashier')->name('cashier.')->group(function () {
