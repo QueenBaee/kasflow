@@ -15,6 +15,7 @@ class ReportService
         $summary = DB::table('transactions')
             ->where('store_id', $storeId)
             ->where('transaction_date', $date)
+            ->whereNull('deleted_at')
             ->select(
                 DB::raw('SUM(CASE WHEN type = "income" THEN amount ELSE 0 END) as total_income'),
                 DB::raw('SUM(CASE WHEN type = "expense" THEN amount ELSE 0 END) as total_expense'),
@@ -44,6 +45,7 @@ class ReportService
         $summary = DB::table('transactions')
             ->where('store_id', $storeId)
             ->whereBetween('transaction_date', [$start, $end])
+            ->whereNull('deleted_at')
             ->select(
                 DB::raw('SUM(CASE WHEN type = "income" THEN amount ELSE 0 END) as total_income'),
                 DB::raw('SUM(CASE WHEN type = "expense" THEN amount ELSE 0 END) as total_expense'),
@@ -74,6 +76,7 @@ class ReportService
         $summary = DB::table('transactions')
             ->where('store_id', $storeId)
             ->whereBetween('transaction_date', [$startDate, $endDate])
+            ->whereNull('deleted_at')
             ->select(
                 DB::raw('SUM(CASE WHEN type = "income" THEN amount ELSE 0 END) as total_income'),
                 DB::raw('SUM(CASE WHEN type = "expense" THEN amount ELSE 0 END) as total_expense'),

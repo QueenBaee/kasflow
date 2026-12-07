@@ -35,4 +35,24 @@ class Store extends Model
     {
         return $this->hasMany(Transaction::class);
     }
+
+    public function customers(): HasMany
+    {
+        return $this->hasMany(Customer::class);
+    }
+
+    public function internetPackages(): HasMany
+    {
+        return $this->hasMany(InternetPackage::class);
+    }
+
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
+    }
 }
